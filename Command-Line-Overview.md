@@ -38,10 +38,10 @@ For more information on CLI usage, see *Command Line Overview*.
 | | expand-gff |
 | | sort-gff |
 
-\* - these tools don't have a CLI version because the\
-GUI versions originally wrap existing CLI tools.\
-Executing these will refer the user to the appropriate\
-tool.
+\* - these tools don't have a CLI version\
+because the GUI versions originally wrap\
+existing CLI tools. Executing these will\
+refer the user to the appropriate tool.
 
 </td><td>
 
