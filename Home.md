@@ -39,7 +39,7 @@ To run the CLI version of ScriptManager, you must append the two subcommands cor
 
 The `TOOLGROUP` corresponds to one of the tabs in the GUI tool while the `TOOLNAME` corresponds to the specific tool within the `TOOLGROUP` group. Each tool will have its own set of input requirements and options. You will have to rely on the `-h` flag for usage help or the documentation here for the input arguments.
 
-For more information on CLI usage, see *Command Line Overview*.
+For more information on CLI usage, see [Command Line Overview](https://github.com/CEGRcode/scriptmanager/wiki/Command-Line-Overview).
 <!---Link to Command Line Overview Page-->
 
 # Getting Help
