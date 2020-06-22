@@ -73,7 +73,16 @@ refer the user to the appropriate tool.
 </td></tr>
 </table>
 
-# Help Option (`-h`)
+# General Options (common to all ScriptManager tools)
+
+| Option | Description |
+| ------ | ----------- |
+| -h, --help | Show this help message and exit. |
+| -V, --version | Print version information and exit. |
+
+
+
+## Help Option (`-h`)
 
 At any point in building a command, if you get stuck or are unsure of your options, use the `-h` flag to show options. This can list the available subcommands or parameter and argument options.
 
@@ -94,7 +103,7 @@ In the case of `heatmap`, there are also preset color flags are available for th
 
 However if you want to use a color outside the preset values, you can indicate RGB colors using _hexstrings_. These are a sequence of 6 characters, where each pair of characters represent an Red, Green, and Blue value, 0-255 each). The help documentation points the user to [this url](http://www.javascripter.net/faq/rgbtohex.htm) for users to browse colors and get the appropriate hexstring.
 
-_Note user should not use the pound symbol `#` in front of the hexidecimal because it renders the token invisible to bash and thus, ScriptManager_
+_Note user should not use the pound symbol `#` in front of the hexidecimal because it renders the token invisible to bash and thus, ScriptManager too_
 
 `java -jar ScriptManager.jar figure-generation heatmap nucleosomes.cdt -c 9400D3`
 
@@ -118,6 +127,16 @@ _Note this flag cannot be used in combination with the `-o` flag._
 
 For example, if we wanted to run ExpandBED on a BED file to expand the window before getting the TagPileup results, we could execute each tool sequentially with an intermediate file, `intermediate.bed`, as follows:
 
+Template:
+
+`COMMANDA input.file -o intermediate.file`
+`COMMANDB intermediate.file -o results.file`
+
+`COMMANDA input.file -c | COMMANDB -o results.file`
+`COMMANDB <( COMMANDA input.file -c ) -o results.file
+
+Example:
+
 `java -jar ScriptManager.jar coordinate-manipulation expand-bed Tup1_peaks.bed -b 500 -o intermediate.bed`\
 `java -jar ScriptManager.jar read-analysis tag-pileup intermediate.bed data.bam -o RESULTS.composite`
 
@@ -126,5 +145,7 @@ For example, if we wanted to run ExpandBED on a BED file to expand the window be
 
 `java -jar ScriptManager.jar read-analysis tag-pileup <(java -jar ScriptManager.jar coordinate-manipulation expand-bed Tup1_peaks.bed -b 500 -c) data.bam -o RESULTS.composite`
 
-
+Advantages:
+1. Save on disk space (fewer intermediate files)
+2. Potentially speed up command by skipping steps to write intermediate file to disk (save on I/O operations
 
