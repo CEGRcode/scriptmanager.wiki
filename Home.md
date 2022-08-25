@@ -1,3 +1,7 @@
+
+# This wiki is out-of-date! Please visit http://pughlab.mbg.cornell.edu/scriptmanager for the latest documentation
+
+
 Welcome to the ScriptManager wiki!
 
 # ScriptManager
